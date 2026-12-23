@@ -93,8 +93,8 @@ def write_report(records, summary):  # 웹 대시보드 저장
 <title>{escape(TITLE)}</title>
 <style>
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; background: #f3f6fb; color: #1b2433; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }}
-header {{ background: #1f5fbf; color: #fff; padding: 24px 0; }}
+body {{ margin: 0; background: #f4f5fb; color: #1b2433; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }}
+header {{ background: #1e2a5e; color: #fff; padding: 24px 0; }}
 header h1, main {{ width: min(920px, 100% - 32px); margin: 0 auto; }}
 h1 {{ font-size: 26px; }}
 h2 {{ font-size: 18px; margin: 0 0 12px; }}
@@ -107,7 +107,7 @@ main {{ padding: 24px 0 40px; display: grid; gap: 20px; }}
 svg {{ width: 100%; height: auto; display: block; }}
 svg text {{ font-size: 13px; fill: #56637a; }}
 svg .value {{ fill: #fff; font-weight: 700; }}
-.normal {{ fill: #2a78d6; }}
+.normal {{ fill: #3f4fae; }}
 .alert {{ fill: #d03b3b; }}
 .grid {{ stroke: #e6ebf3; }}
 .limit {{ stroke: #1b2433; stroke-dasharray: 5 4; }}
@@ -124,7 +124,7 @@ th {{ color: #56637a; font-size: 14px; }}
 <main>
 <div class="cards">{card_html}</div>
 <section><h2>시간별 온도 (도)</h2>
-<p class="legend"><i style="background:#2a78d6"></i>정상<i style="background:#d03b3b"></i>경보 ({THRESHOLD}도 초과)</p>
+<p class="legend"><i style="background:#3f4fae"></i>정상<i style="background:#d03b3b"></i>경보 ({THRESHOLD}도 초과)</p>
 {make_chart(records)}</section>
 <section><h2>전체 기록</h2>
 <table><thead><tr><th>시간</th><th>온도</th><th>상태</th></tr></thead><tbody>{row_html}</tbody></table></section>
