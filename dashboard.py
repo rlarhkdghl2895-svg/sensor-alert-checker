@@ -2,6 +2,7 @@ import csv
 
 TITLE = "광회네 공장 온도 관제판"  # 대시보드 이름
 THRESHOLD = 58  # 경보 기준값
+BAR_BASE = 45  # 막대 시작 온도
 
 
 def read_records():  # 센서 기록 읽기
@@ -29,9 +30,18 @@ def print_summary(summary):  # 요약 출력
     print(f'기준값({THRESHOLD}도) 초과 횟수: {summary["alerts"]}회')
 
 
+def print_board(records):  # 상황판 출력
+    print()
+    for time, temperature in records:
+        bar = "■" * max(0, int(temperature - BAR_BASE))  # 1도마다 한 칸
+        alert = " 경보" if temperature > THRESHOLD else ""  # 초과 표시
+        print(f"{time} {temperature} {bar}{alert}")
+
+
 def main():
-    records = read_records()
+    records = sorted(read_records())  # 시간 순서
     print_summary(summarize(records))
+    print_board(records)
 
 
 if __name__ == "__main__":
